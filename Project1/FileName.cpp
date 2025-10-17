@@ -1,0 +1,111 @@
+#include <iostream>
+using namespace std;
+
+class fraction
+{
+private:
+    int numerator;
+    int denominator;
+public:
+    void Init()
+    {
+        cout << "Enter the numerator: ";
+        cin >> numerator;
+        cout << "Enter the denominator: ";
+        cin >> denominator;
+        if (denominator <= 0)
+        {
+            cout << "Detominator cannot be 0. Denominator automaticly set to 1";
+            denominator = 1;
+        }
+    }
+    void Print()
+    {
+        cout << numerator << "/" << denominator << endl;
+    }
+
+    void SetNum(int Num)
+    {
+        numerator = Num;
+    }
+    int GetNum()
+    {
+        return numerator;
+    }
+
+    void SetDen(int Den)
+    {
+        if (Den <= 0)
+        {
+            cout << "Detominator cannot be 0. Denominator automaticly set to 1";
+            Den = 1;
+        }
+        denominator = Den;
+    }
+    int GetDen()
+    {
+        return denominator;
+    }
+
+
+};
+
+ostream& operator <<(ostream& os, fraction& obj)
+{
+    os << "x: " << obj.GetNum() << "y: " << obj.GetDen() << endl;
+    return os;
+}
+
+istream& operator >> (istream& is, fraction& obj)
+{
+    int temp;
+    cout << "Enter X: ";
+    is >> temp;
+    obj.SetNum(temp);
+    cout << "Enter Y: ";
+    is >> temp;
+    obj.SetDen(temp);
+    return is;
+}
+
+int main()
+{
+    fraction a;
+
+
+    cin >> a;
+
+    cout << a << endl;
+    cout << a << endl;
+
+
+
+
+    fraction frac;
+
+    int Num;
+    int Den;
+
+    frac.Init();
+    cout << "Your fraction is: ";
+    frac.Print();
+
+
+    cout << "Enter new numerator: ";
+    cin >> Num;
+    frac.SetNum(Num);
+    cout << "Enter new denominator: ";
+    cin >> Den;
+    frac.SetDen(Den);
+    cout << "Your new fraction is = ";
+    frac.Print();
+
+    cout << "\n";
+
+    int n = frac.GetNum();
+    cout << n << endl;
+
+    int d = frac.GetDen();
+    cout << d << endl;
+
+} 
